@@ -1,0 +1,101 @@
+import React, { useState } from 'react';
+import { NavLink } from 'react-router-dom';
+import { Shield, LayoutDashboard, Search, Github, Menu, X } from 'lucide-react';
+import { useConfigStore } from '@/store/configStore';
+
+export const Navbar: React.FC = () => {
+  const { config } = useConfigStore();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const links = [
+    { to: '/', label: 'Scanner', icon: Shield },
+    { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { to: '/search', label: 'Search', icon: Search },
+  ];
+
+  return (
+    <nav className="border-b border-border bg-bg-surface/80 backdrop-blur-md sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between h-16">
+          <div className="flex items-center">
+            <NavLink to="/" className="flex items-center space-x-2 mr-8">
+              <Shield className="w-8 h-8 text-primary" />
+              <span className="text-xl font-bold tracking-tight">SafeSurf</span>
+            </NavLink>
+            
+            <div className="hidden md:flex space-x-1">
+              {links.map((link) => (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  className={({ isActive }) =>
+                    `flex items-center px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                      isActive 
+                        ? 'text-primary bg-primary/10' 
+                        : 'text-text-muted hover:text-text-primary hover:bg-bg-elevated'
+                    }`
+                  }
+                >
+                  <link.icon className="w-4 h-4 mr-2" />
+                  {link.label}
+                </NavLink>
+              ))}
+            </div>
+          </div>
+          
+          <div className="hidden md:flex items-center space-x-4">
+            {config && (
+              <div className="flex items-center space-x-2 text-xs text-text-muted mr-4" title="API Status: Healthy">
+                <span className="w-2 h-2 rounded-full bg-safe animate-pulse"></span>
+                <span>Systems Online</span>
+              </div>
+            )}
+            <a 
+              href="https://github.com/your-username/safesurf" 
+              target="_blank" 
+              rel="noreferrer"
+              aria-label="GitHub Repository"
+              className="text-text-muted hover:text-text-primary transition-colors"
+            >
+              <Github className="w-5 h-5" />
+            </a>
+          </div>
+
+          <div className="flex items-center md:hidden">
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle menu"
+              className="text-text-muted hover:text-text-primary"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {mobileMenuOpen && (
+        <div className="md:hidden border-t border-border bg-bg-surface animate-in slide-in-from-top-4">
+          <div className="px-2 pt-2 pb-3 space-y-1">
+            {links.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                onClick={() => setMobileMenuOpen(false)}
+                className={({ isActive }) =>
+                  `flex items-center px-3 py-2 rounded-md text-base font-medium ${
+                    isActive 
+                      ? 'text-primary bg-primary/10' 
+                      : 'text-text-muted hover:text-text-primary hover:bg-bg-elevated'
+                  }`
+                }
+              >
+                <link.icon className="w-5 h-5 mr-3" />
+                {link.label}
+              </NavLink>
+            ))}
+          </div>
+        </div>
+      )}
+    </nav>
+  );
+};
