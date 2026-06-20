@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { Shield, LayoutDashboard, Search, Github, Menu, X, History } from 'lucide-react';
+import { Shield, LayoutDashboard, Github, Menu, X, History } from 'lucide-react';
 import { useConfigStore } from '@/store/configStore';
 import { useAuthStore } from '@/store/authStore';
 
@@ -12,7 +12,6 @@ export const Navbar: React.FC = () => {
   const links = [
     { to: '/', label: 'Scanner', icon: Shield },
     { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { to: '/search', label: 'Search', icon: Search },
   ];
 
   if (user) {

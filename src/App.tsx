@@ -4,7 +4,6 @@ import toast from 'react-hot-toast';
 import { Layout } from './components/layout/Layout';
 import { HomePage } from './pages/HomePage';
 import { DashboardPage } from './pages/DashboardPage';
-import { SearchPage } from './pages/SearchPage';
 import { MaintenancePage } from './pages/MaintenancePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { useAuthStore } from './store/authStore';
@@ -89,7 +88,6 @@ export const App: React.FC = () => {
           <Route path="/" element={<Layout />}>
             <Route index element={<HomePage />} />
             <Route path="dashboard" element={<DashboardPage />} />
-            <Route path="search" element={<SearchPage />} />
             <Route path="history" element={<HistoryPage />} />
             <Route path="login" element={<LoginPage />} />
             <Route path="register" element={<RegisterPage />} />
