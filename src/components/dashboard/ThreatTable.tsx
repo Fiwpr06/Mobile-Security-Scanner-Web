@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import api from '@/lib/api';
 import { RiskBadge } from '../scanner/RiskBadge';
 import { Spinner } from '../ui/Spinner';
@@ -18,21 +18,57 @@ export const ThreatTable: React.FC = () => {
   const [page, setPage] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
 
+  const cache = useRef<Record<number, Threat[]>>({});
+  const inFlight = useRef<Set<number>>(new Set());
+
   useEffect(() => {
-    const fetchThreats = async () => {
-      setLoading(true);
+    let isMounted = true;
+
+    const fetchPage = async (p: number, isPrefetch: boolean) => {
+      if (cache.current[p] || inFlight.current.has(p)) return;
+      
+      inFlight.current.add(p);
+      if (!isPrefetch) setLoading(true);
+      
       try {
-        const res = await api.get(`/api/v1/threats/top?page=${page}&pageSize=20`);
-        setThreats(res.data.data.threats || []);
+        const res = await api.get(`/api/v1/threats/top?page=${p}&pageSize=20`);
+        const data = res.data.data.threats || [];
         const total = res.data.data.total || 0;
-        setTotalPages(Math.max(1, Math.ceil(total / 20)));
+        
+        if (isMounted) {
+          cache.current[p] = data;
+          setTotalPages(Math.max(1, Math.ceil(total / 20)));
+          
+          if (!isPrefetch && p === page) {
+            setThreats(data);
+            setLoading(false);
+          }
+        }
       } catch (error) {
         console.error(error);
+        if (isMounted && !isPrefetch && p === page) {
+          setLoading(false);
+        }
       } finally {
-        setLoading(false);
+        inFlight.current.delete(p);
       }
     };
-    fetchThreats();
+
+    // 1. Load current page (from cache or network)
+    if (cache.current[page]) {
+      setThreats(cache.current[page]);
+      setLoading(false);
+    } else {
+      fetchPage(page, false);
+    }
+
+    // 2. Prefetch next 2 pages silently
+    fetchPage(page + 1, true);
+    fetchPage(page + 2, true);
+
+    return () => {
+      isMounted = false;
+    };
   }, [page]);
 
   if (loading) return <div className="p-8 flex justify-center"><Spinner /></div>;
