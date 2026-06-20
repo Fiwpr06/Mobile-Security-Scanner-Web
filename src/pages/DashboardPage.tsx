@@ -2,7 +2,6 @@ import React from 'react';
 import { ShieldAlert, Ban, Activity, ShieldCheck } from 'lucide-react';
 import { StatCard } from '@/components/dashboard/StatCard';
 import { ThreatTable } from '@/components/dashboard/ThreatTable';
-import { DomainTable } from '@/components/dashboard/DomainTable';
 import { useStats } from '@/hooks/useStats';
 import { Helmet } from 'react-helmet-async';
 
@@ -27,9 +26,8 @@ export const DashboardPage: React.FC = () => {
         <StatCard title="Active Threat Signatures" value={error ? '-' : (stats?.activeThreatSignatures ?? '...')} icon={ShieldCheck} />
       </div>
 
-      <div className="flex flex-col gap-6 flex-1 min-h-0 pb-8">
+      <div className="flex flex-col flex-1 min-h-0 pb-8">
         <ThreatTable />
-        <DomainTable />
       </div>
     </div>
   );

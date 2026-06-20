@@ -41,7 +41,7 @@ export const ThreatTable: React.FC = () => {
   return (
     <div className="bg-bg-surface border border-border rounded-xl shadow-sm overflow-hidden flex flex-col h-full">
       <div className="p-4 border-b border-border">
-        <h3 className="font-semibold text-text-primary">Top Malicious URLs</h3>
+        <h3 className="font-semibold text-text-primary">Recent Threats & Domains</h3>
       </div>
       <div className="overflow-x-auto flex-1">
         <table className="w-full text-sm text-left">
