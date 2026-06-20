@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { Shield, LayoutDashboard, Search, Github, Menu, X } from 'lucide-react';
+import { Shield, LayoutDashboard, Search, Github, Menu, X, History } from 'lucide-react';
 import { useConfigStore } from '@/store/configStore';
+import { useAuthStore } from '@/store/authStore';
 
 export const Navbar: React.FC = () => {
   const { config } = useConfigStore();
+  const { user, logout } = useAuthStore();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const links = [
@@ -12,6 +14,10 @@ export const Navbar: React.FC = () => {
     { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { to: '/search', label: 'Search', icon: Search },
   ];
+
+  if (user) {
+    links.push({ to: '/history', label: 'History', icon: History });
+  }
 
   return (
     <nav className="border-b border-border bg-bg-surface/80 backdrop-blur-md sticky top-0 z-50">
@@ -50,12 +56,45 @@ export const Navbar: React.FC = () => {
                 <span>Systems Online</span>
               </div>
             )}
+            
+            {user ? (
+              <div className="flex items-center space-x-4 ml-4 border-l border-border pl-4">
+                <span className="text-sm font-medium text-text-primary">
+                  {user.username}
+                </span>
+                <button
+                  onClick={logout}
+                  className="text-sm text-text-muted hover:text-text-primary transition-colors"
+                  id="nav-logout-btn"
+                >
+                  Logout
+                </button>
+              </div>
+            ) : (
+              <div className="flex items-center space-x-4 ml-4 border-l border-border pl-4">
+                <NavLink
+                  to="/login"
+                  className="text-sm text-text-muted hover:text-text-primary transition-colors"
+                  id="nav-login-link"
+                >
+                  Login
+                </NavLink>
+                <NavLink
+                  to="/register"
+                  className="px-3 py-1.5 text-sm font-medium text-bg-surface bg-primary rounded-md hover:bg-primary/90 transition-colors"
+                  id="nav-signup-link"
+                >
+                  Sign Up
+                </NavLink>
+              </div>
+            )}
+            
             <a 
               href="https://github.com/your-username/safesurf" 
               target="_blank" 
               rel="noreferrer"
               aria-label="GitHub Repository"
-              className="text-text-muted hover:text-text-primary transition-colors"
+              className="text-text-muted hover:text-text-primary transition-colors ml-4"
             >
               <Github className="w-5 h-5" />
             </a>

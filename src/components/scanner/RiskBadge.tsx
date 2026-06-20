@@ -3,17 +3,21 @@ import { ShieldCheck, AlertTriangle, ShieldX, HelpCircle } from 'lucide-react';
 import { RiskStatus } from '@/types';
 
 interface RiskBadgeProps {
-  status: RiskStatus;
+  status: RiskStatus | string;
   className?: string;
 }
 
 export const RiskBadge: React.FC<RiskBadgeProps> = ({ status, className = '' }) => {
-  const config = {
+  const configMap: Record<string, { color: string; icon: any; text: string }> = {
     SAFE: { color: 'bg-safe', icon: ShieldCheck, text: 'Safe' },
     SUSPICIOUS: { color: 'bg-suspicious text-black', icon: AlertTriangle, text: 'Suspicious' },
     DANGEROUS: { color: 'bg-dangerous', icon: ShieldX, text: 'Dangerous' },
     UNKNOWN: { color: 'bg-unknown', icon: HelpCircle, text: 'Unknown' },
-  }[status];
+    MALWARE: { color: 'bg-dangerous', icon: ShieldX, text: 'Malware' },
+    PHISHING: { color: 'bg-dangerous', icon: ShieldX, text: 'Phishing' },
+  };
+
+  const config = configMap[status] || { color: 'bg-unknown', icon: HelpCircle, text: status || 'Unknown' };
 
   const Icon = config.icon;
 

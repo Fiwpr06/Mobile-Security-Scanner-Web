@@ -12,12 +12,12 @@ export const DashboardPage: React.FC = () => {
   return (
     <div className="space-y-6 animate-in fade-in duration-500 w-full h-full flex flex-col">
       <Helmet>
-        <title>Threat Intelligence Dashboard - SafeSurf</title>
-        <meta name="description" content="View top malicious URLs, dangerous domains, and global security threat statistics." />
+        <title>Dashboard - SafeSurf</title>
+        <meta name="description" content="View your personal scan history and security threat statistics." />
         <link rel="canonical" href="https://safesurf.app/dashboard" />
       </Helmet>
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold tracking-tight">Threat Intelligence</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Your Dashboard</h1>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

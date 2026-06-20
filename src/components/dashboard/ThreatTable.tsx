@@ -7,9 +7,9 @@ import { Pagination } from '../ui/Pagination';
 
 interface Threat {
   url: string;
-  riskScore: number;
-  status: any;
-  detections: number;
+  threatCategory: string;
+  detectionCount: number;
+  lastDetectedAt: string;
 }
 
 export const ThreatTable: React.FC = () => {
@@ -23,8 +23,9 @@ export const ThreatTable: React.FC = () => {
       setLoading(true);
       try {
         const res = await api.get(`/api/v1/threats/top?page=${page}&pageSize=20`);
-        setThreats(res.data.data.items || res.data.data || []);
-        setTotalPages(res.data.data.totalPages || 10); // Fallback to 10 if backend doesn't provide
+        setThreats(res.data.data.threats || []);
+        const total = res.data.data.total || 0;
+        setTotalPages(Math.max(1, Math.ceil(total / 20)));
       } catch (error) {
         console.error(error);
       } finally {
@@ -60,9 +61,9 @@ export const ThreatTable: React.FC = () => {
                 <td className="px-4 py-3 font-mono text-xs max-w-[200px] truncate" title={threat.url}>
                   {threat.url}
                 </td>
-                <td className="px-4 py-3">{threat.riskScore}</td>
-                <td className="px-4 py-3"><RiskBadge status={threat.status} /></td>
-                <td className="px-4 py-3">{threat.detections}</td>
+                <td className="px-4 py-3">{threat.threatCategory}</td>
+                <td className="px-4 py-3"><RiskBadge status={threat.threatCategory} /></td>
+                <td className="px-4 py-3">{threat.detectionCount}</td>
               </tr>
             ))}
           </tbody>

@@ -67,6 +67,16 @@ export const ScanResult: React.FC<ScanResultProps> = ({ result }) => {
           </span>
         </div>
         <div className="flex items-center space-x-2">
+          {result.status === 'SAFE' && (
+            <a 
+              href={result.url} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="text-xs px-3 py-1.5 bg-safe/20 hover:bg-safe/30 text-safe rounded transition-colors flex items-center justify-center font-medium"
+            >
+              Open Web
+            </a>
+          )}
           <button onClick={copyUrl} className="text-xs px-3 py-1.5 bg-bg-elevated hover:bg-border rounded text-text-primary transition-colors">
             Copy
           </button>

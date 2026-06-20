@@ -5,8 +5,8 @@ import { EmptyState } from '../ui/EmptyState';
 
 interface Domain {
   domain: string;
-  score: number;
-  countryCode: string;
+  reputationScore: number;
+  maliciousCount: number;
 }
 
 export const DomainTable: React.FC = () => {
@@ -18,7 +18,7 @@ export const DomainTable: React.FC = () => {
       setLoading(true);
       try {
         const res = await api.get('/api/v1/top-domains?page=0&size=20');
-        setDomains(res.data.data.items || res.data.data || []);
+        setDomains(res.data.data.domains || []);
       } catch (error) {
         console.error(error);
       } finally {
@@ -40,13 +40,13 @@ export const DomainTable: React.FC = () => {
         {domains.map((d, i) => (
           <div key={i} className="p-4 flex items-center justify-between hover:bg-bg-elevated transition-colors">
             <div className="flex items-center space-x-3">
-              <span className="text-xl" title={d.countryCode}>
-                {d.countryCode === 'RU' ? '🇷🇺' : d.countryCode === 'US' ? '🇺🇸' : d.countryCode === 'CN' ? '🇨🇳' : '🌐'}
+              <span className="text-xl" title="Malicious count">
+                {d.maliciousCount > 5 ? '⚠️' : '🌐'}
               </span>
               <span className="font-mono text-sm">{d.domain}</span>
             </div>
             <span className="text-sm font-bold text-dangerous bg-dangerous/10 px-2 py-1 rounded">
-              {d.score}
+              {d.reputationScore}
             </span>
           </div>
         ))}
