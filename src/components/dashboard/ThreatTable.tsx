@@ -54,17 +54,31 @@ export const ThreatTable: React.FC = () => {
       }
     };
 
-    // 1. Load current page (from cache or network)
-    if (cache.current[page]) {
-      setThreats(cache.current[page]);
-      setLoading(false);
-    } else {
-      fetchPage(page, false);
-    }
+    const runSequence = async () => {
+      // 1. Load current page (from cache or network)
+      if (cache.current[page]) {
+        setThreats(cache.current[page]);
+        setLoading(false);
+      } else {
+        await fetchPage(page, false);
+      }
 
-    // 2. Prefetch next 2 pages silently
-    fetchPage(page + 1, true);
-    fetchPage(page + 2, true);
+      if (!isMounted) return;
+
+      // 2. Prefetch next pages silently with staggered delays
+      // This prevents bombarding the server with 3 simultaneous heavy requests on mount
+      setTimeout(() => {
+        if (!isMounted) return;
+        fetchPage(page + 1, true);
+        
+        setTimeout(() => {
+          if (!isMounted) return;
+          fetchPage(page + 2, true);
+        }, 500);
+      }, 500);
+    };
+
+    runSequence();
 
     return () => {
       isMounted = false;
