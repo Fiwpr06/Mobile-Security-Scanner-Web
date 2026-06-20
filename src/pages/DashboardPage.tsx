@@ -27,13 +27,9 @@ export const DashboardPage: React.FC = () => {
         <StatCard title="Active Threat Signatures" value={error ? '-' : (stats?.activeThreatSignatures ?? '...')} icon={ShieldCheck} />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 min-h-0">
-        <div className="lg:col-span-8 flex flex-col min-h-0">
-          <ThreatTable />
-        </div>
-        <div className="lg:col-span-4 flex flex-col min-h-0">
-          <DomainTable />
-        </div>
+      <div className="flex flex-col gap-6 flex-1 min-h-0 pb-8">
+        <ThreatTable />
+        <DomainTable />
       </div>
     </div>
   );
