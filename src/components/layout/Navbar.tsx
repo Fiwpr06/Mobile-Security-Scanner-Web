@@ -21,14 +21,18 @@ export const Navbar: React.FC = () => {
   return (
     <nav className="border-b border-border bg-bg-surface/80 backdrop-blur-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
-          <div className="flex items-center">
-            <NavLink to="/" className="flex items-center space-x-2 mr-8">
+        <div className="relative flex justify-between items-center h-16">
+          {/* Left: Logo */}
+          <div className="flex items-center z-10">
+            <NavLink to="/" className="flex items-center space-x-2">
               <Shield className="w-8 h-8 text-primary" />
               <span className="text-xl font-bold tracking-tight">SafeSurf</span>
             </NavLink>
+          </div>
             
-            <div className="hidden md:flex space-x-1">
+          {/* Center: Links */}
+          <div className="hidden md:flex absolute inset-0 justify-center items-center pointer-events-none">
+            <div className="flex space-x-1 pointer-events-auto bg-bg-surface/50 rounded-lg p-1">
               {links.map((link) => (
                 <NavLink
                   key={link.to}
@@ -48,7 +52,8 @@ export const Navbar: React.FC = () => {
             </div>
           </div>
           
-          <div className="hidden md:flex items-center space-x-4">
+          {/* Right: Actions */}
+          <div className="hidden md:flex items-center space-x-4 z-10">
             {config && (
               <div className="flex items-center space-x-2 text-xs text-text-muted mr-4" title="API Status: Healthy">
                 <span className="w-2 h-2 rounded-full bg-safe animate-pulse"></span>
